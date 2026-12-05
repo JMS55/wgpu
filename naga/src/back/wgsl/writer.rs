@@ -2108,6 +2108,10 @@ impl<W: Write> Writer<W> {
                     crate::HitObjectQuery::IsHit => "hitObjectIsHit",
                     crate::HitObjectQuery::IsMiss => "hitObjectIsMiss",
                     crate::HitObjectQuery::Intersection => "hitObjectGetIntersection",
+                crate::HitObjectQuery::WorldRayOrigin => "hitObjectGetWorldRayOrigin",
+                crate::HitObjectQuery::WorldRayDirection => "hitObjectGetWorldRayDirection",
+                crate::HitObjectQuery::RayTMin => "hitObjectGetRayTMin",
+                crate::HitObjectQuery::RayFlags => "hitObjectGetRayFlags",
                 };
                 write!(self.out, "{name}(")?;
                 self.write_expr(module, hit_object, func_ctx)?;

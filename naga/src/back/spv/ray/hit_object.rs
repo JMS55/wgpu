@@ -923,10 +923,32 @@ impl BlockContext<'_> {
         self.writer.require_hit_objects()?;
         let hit_object_id = self.cached[hit_object];
 
-        let op = match query {
-            crate::HitObjectQuery::IsEmpty => spirv::Op::HitObjectIsEmptyEXT,
-            crate::HitObjectQuery::IsHit => spirv::Op::HitObjectIsHitEXT,
-            crate::HitObjectQuery::IsMiss => spirv::Op::HitObjectIsMissEXT,
+        let (op, result_type_id) = match query {
+            crate::HitObjectQuery::IsEmpty => {
+                (spirv::Op::HitObjectIsEmptyEXT, self.writer.get_bool_type_id())
+            }
+            crate::HitObjectQuery::IsHit => {
+                (spirv::Op::HitObjectIsHitEXT, self.writer.get_bool_type_id())
+            }
+            crate::HitObjectQuery::IsMiss => {
+                (spirv::Op::HitObjectIsMissEXT, self.writer.get_bool_type_id())
+            }
+            crate::HitObjectQuery::WorldRayOrigin => (
+                spirv::Op::HitObjectGetWorldRayOriginEXT,
+                self.writer.get_vec3f_type_id(),
+            ),
+            crate::HitObjectQuery::WorldRayDirection => (
+                spirv::Op::HitObjectGetWorldRayDirectionEXT,
+                self.writer.get_vec3f_type_id(),
+            ),
+            crate::HitObjectQuery::RayTMin => (
+                spirv::Op::HitObjectGetRayTMinEXT,
+                self.writer.get_f32_type_id(),
+            ),
+            crate::HitObjectQuery::RayFlags => (
+                spirv::Op::HitObjectGetRayFlagsEXT,
+                self.writer.get_u32_type_id(),
+            ),
             crate::HitObjectQuery::Intersection => {
                 let func = self
                     .writer
@@ -944,11 +966,10 @@ impl BlockContext<'_> {
             }
         };
 
-        let bool_type_id = self.writer.get_bool_type_id();
         let id = self.gen_id();
         block.body.push(Instruction::hit_object_get(
             op,
-            bool_type_id,
+            result_type_id,
             id,
             hit_object_id,
         ));

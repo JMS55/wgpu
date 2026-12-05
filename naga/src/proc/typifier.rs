@@ -788,6 +788,17 @@ impl<'a> ResolveContext<'a> {
                         .ok_or(ResolveError::MissingSpecialType)?;
                     TypeResolution::Handle(result)
                 }
+                crate::HitObjectQuery::WorldRayOrigin
+                | crate::HitObjectQuery::WorldRayDirection => TypeResolution::Value(Ti::Vector {
+                    scalar: crate::Scalar::F32,
+                    size: crate::VectorSize::Tri,
+                }),
+                crate::HitObjectQuery::RayTMin => {
+                    TypeResolution::Value(Ti::Scalar(crate::Scalar::F32))
+                }
+                crate::HitObjectQuery::RayFlags => {
+                    TypeResolution::Value(Ti::Scalar(crate::Scalar::U32))
+                }
             },
             crate::Expression::SubgroupBallotResult => TypeResolution::Value(Ti::Vector {
                 scalar: crate::Scalar::U32,

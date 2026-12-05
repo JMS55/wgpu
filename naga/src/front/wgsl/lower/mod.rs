@@ -3956,6 +3956,10 @@ impl<'source, 'temp> Lowerer<'source, 'temp> {
                 | "hitObjectIsHit"
                 | "hitObjectIsMiss"
                 | "hitObjectGetIntersection"
+                | "hitObjectGetWorldRayOrigin"
+                | "hitObjectGetWorldRayDirection"
+                | "hitObjectGetRayTMin"
+                | "hitObjectGetRayFlags"
                 | "reorderThread" => {
                     match self.call_hit_object_builtin(
                         function_name,
@@ -5315,7 +5319,13 @@ impl<'source, 'temp> Lowerer<'source, 'temp> {
                     .push(ir::Statement::HitObject { hit_object, fun }, function_span);
                 return Ok(None);
             }
-            "hitObjectIsEmpty" | "hitObjectIsHit" | "hitObjectIsMiss" => {
+            "hitObjectIsEmpty"
+            | "hitObjectIsHit"
+            | "hitObjectIsMiss"
+            | "hitObjectGetWorldRayOrigin"
+            | "hitObjectGetWorldRayDirection"
+            | "hitObjectGetRayTMin"
+            | "hitObjectGetRayFlags" => {
                 let mut args = ctx.prepare_args(arguments, 1, function_span);
                 let hit_object = self.hit_object_pointer(args.next()?, ctx)?;
                 args.finish()?;
@@ -5323,7 +5333,11 @@ impl<'source, 'temp> Lowerer<'source, 'temp> {
                 let query = match function_name {
                     "hitObjectIsEmpty" => ir::HitObjectQuery::IsEmpty,
                     "hitObjectIsHit" => ir::HitObjectQuery::IsHit,
-                    _ => ir::HitObjectQuery::IsMiss,
+                    "hitObjectIsMiss" => ir::HitObjectQuery::IsMiss,
+                    "hitObjectGetWorldRayOrigin" => ir::HitObjectQuery::WorldRayOrigin,
+                    "hitObjectGetWorldRayDirection" => ir::HitObjectQuery::WorldRayDirection,
+                    "hitObjectGetRayTMin" => ir::HitObjectQuery::RayTMin,
+                    _ => ir::HitObjectQuery::RayFlags,
                 };
 
                 ir::Expression::HitObjectQuery { hit_object, query }

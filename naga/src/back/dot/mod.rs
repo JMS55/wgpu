@@ -845,6 +845,10 @@ fn write_function_expressions(
                     crate::HitObjectQuery::IsHit => "hitObjectIsHit",
                     crate::HitObjectQuery::IsMiss => "hitObjectIsMiss",
                     crate::HitObjectQuery::Intersection => "hitObjectGetIntersection",
+                    crate::HitObjectQuery::WorldRayOrigin => "hitObjectGetWorldRayOrigin",
+                    crate::HitObjectQuery::WorldRayDirection => "hitObjectGetWorldRayDirection",
+                    crate::HitObjectQuery::RayTMin => "hitObjectGetRayTMin",
+                    crate::HitObjectQuery::RayFlags => "hitObjectGetRayFlags",
                 };
                 (name.into(), 4)
             }

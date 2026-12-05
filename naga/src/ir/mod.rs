@@ -3083,6 +3083,22 @@ pub enum HitObjectQuery {
     /// empty hit object, all members are zero, so `kind` is
     /// [`RayQueryIntersection::None`].
     Intersection,
+
+    /// The world-space origin of the ray recorded in the hit object, as a
+    /// `vec3<f32>`. Undefined for an empty hit object.
+    WorldRayOrigin,
+
+    /// The world-space direction of the ray recorded in the hit object, as a
+    /// `vec3<f32>`. Undefined for an empty hit object.
+    WorldRayDirection,
+
+    /// The `t_min` of the ray recorded in the hit object, as an `f32`.
+    /// Undefined for an empty hit object.
+    RayTMin,
+
+    /// The flags of the ray recorded in the hit object, as a `u32`. Undefined
+    /// for an empty hit object.
+    RayFlags,
 }
 
 /// Shader module.

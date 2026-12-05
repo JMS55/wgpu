@@ -47,6 +47,12 @@ fn ray_gen_main(@builtin(ray_invocation_id) id: vec3<u32>, @builtin(num_ray_invo
         out_hit.primitive_index = intersection.primitive_index;
         out_hit.barycentrics = intersection.barycentrics;
         out_hit.front_face = u32(intersection.front_face);
+
+        // The ray is recorded for hits and misses.
+        let origin = hitObjectGetWorldRayOrigin(&ho);
+        let direction = hitObjectGetWorldRayDirection(&ho);
+        payload.color = origin + direction * hitObjectGetRayTMin(&ho);
+        payload.hit = hitObjectGetRayFlags(&ho);
     } else if hitObjectIsMiss(&ho) {
         hitObjectRecordMiss(&ho, desc);
     } else if hitObjectIsEmpty(&ho) {

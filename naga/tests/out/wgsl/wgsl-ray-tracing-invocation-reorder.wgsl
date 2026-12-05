@@ -65,6 +65,10 @@ fn ray_gen_main(@builtin(ray_invocation_id) id: vec3<u32>, @builtin(num_ray_invo
         out_hit.primitive_index = intersection.primitive_index;
         out_hit.barycentrics = intersection.barycentrics;
         out_hit.front_face = u32(intersection.front_face);
+        let origin = hitObjectGetWorldRayOrigin((&ho));
+        let direction = hitObjectGetWorldRayDirection((&ho));
+        payload.color = (origin + (direction * hitObjectGetRayTMin((&ho))));
+        payload.hit = hitObjectGetRayFlags((&ho));
     } else {
         if hitObjectIsMiss((&ho)) {
             hitObjectRecordMiss((&ho), desc);
@@ -75,8 +79,8 @@ fn ray_gen_main(@builtin(ray_invocation_id) id: vec3<u32>, @builtin(num_ray_invo
         }
     }
     loop {
-        let _e49 = i;
-        if (_e49 < 2u) {
+        let _e59 = i;
+        if (_e59 < 2u) {
         } else {
             break;
         }
@@ -88,8 +92,8 @@ fn ray_gen_main(@builtin(ray_invocation_id) id: vec3<u32>, @builtin(num_ray_invo
             hitObjectExecuteShader((&loop_ho), (&payload));
         }
         continuing {
-            let _e57 = i;
-            i = (_e57 + 1u);
+            let _e67 = i;
+            i = (_e67 + 1u);
         }
     }
     hitObjectExecuteShader((&ho), (&payload));
