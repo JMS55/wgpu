@@ -2912,6 +2912,24 @@ pub enum RayPipelineFunction {
         /// [`U32`]: Scalar::U32
         bits: Handle<Expression>,
     },
+
+    /// Rejects the candidate intersection and ends the any hit invocation:
+    /// traversal continues as if the candidate was never hit.
+    ///
+    /// Only valid in the [`AnyHit`] stage. This is a block terminator, like
+    /// [`Statement::Kill`].
+    ///
+    /// [`AnyHit`]: ShaderStage::AnyHit
+    IgnoreIntersection,
+
+    /// Accepts the candidate intersection, ends the any hit invocation and
+    /// stops traversal: the accepted candidate becomes the closest hit.
+    ///
+    /// Only valid in the [`AnyHit`] stage. This is a block terminator, like
+    /// [`Statement::Kill`].
+    ///
+    /// [`AnyHit`]: ShaderStage::AnyHit
+    AcceptHitAndEndSearch,
 }
 
 /// An operation that a [`HitObject` statement] applies to its [`hit_object`] operand.

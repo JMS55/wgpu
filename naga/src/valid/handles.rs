@@ -915,6 +915,8 @@ impl super::Validator {
                     validate_expr(bits)?;
                     Ok(())
                 }
+                crate::RayPipelineFunction::IgnoreIntersection
+                | crate::RayPipelineFunction::AcceptHitAndEndSearch => Ok(()),
             },
             crate::Statement::HitObject { hit_object, fun } => {
                 validate_expr(hit_object)?;

@@ -996,6 +996,8 @@ fn adjust_stmt(new_pos: &HandleVec<Expression, Handle<Expression>>, stmt: &mut S
                 adjust(descriptor);
                 adjust(payload);
             }
+            crate::RayPipelineFunction::IgnoreIntersection
+            | crate::RayPipelineFunction::AcceptHitAndEndSearch => {}
         },
         Statement::DebugPrintf {
             format: _,

@@ -1285,6 +1285,12 @@ impl<W: Write> Writer<W> {
                     self.write_expr(module, bits, func_ctx)?;
                     writeln!(self.out, ");")?
                 }
+                crate::RayPipelineFunction::IgnoreIntersection => {
+                    writeln!(self.out, "{level}ignoreIntersection();")?
+                }
+                crate::RayPipelineFunction::AcceptHitAndEndSearch => {
+                    writeln!(self.out, "{level}acceptHitAndEndSearch();")?
+                }
             },
             Statement::HitObject { hit_object, fun } => {
                 let name = match fun {

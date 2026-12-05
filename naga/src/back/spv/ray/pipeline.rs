@@ -160,6 +160,9 @@ impl BlockContext<'_> {
                     .body
                     .push(Instruction::reorder_thread_with_hint(hint_id, bits_id));
             }
+            // Block terminators, written by `BlockContext::write_block`.
+            crate::RayPipelineFunction::IgnoreIntersection
+            | crate::RayPipelineFunction::AcceptHitAndEndSearch => unreachable!(),
         }
 
         Ok(())

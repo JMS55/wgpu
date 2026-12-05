@@ -3967,6 +3967,24 @@ impl<'source, 'temp> Lowerer<'source, 'temp> {
                         None => return Ok(None),
                     }
                 }
+                "ignoreIntersection" | "acceptHitAndEndSearch" => {
+                    let args = ctx.prepare_args(arguments, 0, function_span);
+                    args.finish()?;
+
+                    let fun = if function_name == "ignoreIntersection" {
+                        ir::RayPipelineFunction::IgnoreIntersection
+                    } else {
+                        ir::RayPipelineFunction::AcceptHitAndEndSearch
+                    };
+
+                    let rctx = ctx.runtime_expression_ctx(function_span)?;
+                    rctx.block
+                        .extend(rctx.emitter.finish(&rctx.function.expressions));
+                    rctx.emitter.start(&rctx.function.expressions);
+                    rctx.block
+                        .push(ir::Statement::RayPipelineFunction(fun), function_span);
+                    return Ok(None);
+                }
                 "traceRay" => {
                     let mut args = ctx.prepare_args(arguments, 3, function_span);
                     let acceleration_structure = self.expression(args.next()?, ctx)?;

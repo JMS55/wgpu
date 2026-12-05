@@ -1813,6 +1813,10 @@ impl super::Validator {
                         self.validate_reorder_operand(hint, context)?;
                         self.validate_reorder_operand(bits, context)?;
                     }
+                    crate::RayPipelineFunction::IgnoreIntersection
+                    | crate::RayPipelineFunction::AcceptHitAndEndSearch => {
+                        stages &= super::ShaderStages::ANY_HIT;
+                    }
                 },
                 S::HitObject {
                     hit_object,

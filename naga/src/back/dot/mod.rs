@@ -446,6 +446,8 @@ impl StatementGraph {
                         self.dependencies.push((id, bits, "bits"));
                         "ReorderThread"
                     }
+                    crate::RayPipelineFunction::IgnoreIntersection => "IgnoreIntersection",
+                    crate::RayPipelineFunction::AcceptHitAndEndSearch => "AcceptHitAndEndSearch",
                 },
                 S::HitObject {
                     hit_object,

@@ -3575,6 +3575,10 @@ impl BlockContext<'_> {
                         | Statement::Break
                         | Statement::Continue
                         | Statement::Kill
+                        | Statement::RayPipelineFunction(
+                            crate::RayPipelineFunction::IgnoreIntersection
+                                | crate::RayPipelineFunction::AcceptHitAndEndSearch
+                        )
                         | Statement::Return { .. }
                         | Statement::Loop { .. })
                 ),
@@ -4309,6 +4313,18 @@ impl BlockContext<'_> {
                             selection.finish(self, ());
                         }
                     };
+                }
+                Statement::RayPipelineFunction(crate::RayPipelineFunction::IgnoreIntersection) => {
+                    self.function
+                        .consume(block, Instruction::new(spirv::Op::IgnoreIntersectionKHR));
+                    return Ok(BlockExitDisposition::Discarded);
+                }
+                Statement::RayPipelineFunction(
+                    crate::RayPipelineFunction::AcceptHitAndEndSearch,
+                ) => {
+                    self.function
+                        .consume(block, Instruction::new(spirv::Op::TerminateRayKHR));
+                    return Ok(BlockExitDisposition::Discarded);
                 }
                 Statement::RayPipelineFunction(ref fun) => {
                     self.write_ray_tracing_pipeline_function(fun, &mut block)?;

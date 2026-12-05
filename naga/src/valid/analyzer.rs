@@ -1217,6 +1217,18 @@ impl FunctionInfo {
                     },
                     exit: ExitFlags::empty(),
                 },
+                // Like `Kill`: anything after these is in non-uniform control flow
+                S::RayPipelineFunction(
+                    crate::RayPipelineFunction::IgnoreIntersection
+                    | crate::RayPipelineFunction::AcceptHitAndEndSearch,
+                ) => FunctionUniformity {
+                    result: Uniformity::new(),
+                    exit: if disruptor.is_some() {
+                        ExitFlags::MAY_KILL
+                    } else {
+                        ExitFlags::empty()
+                    },
+                },
                 S::RayPipelineFunction(ref fun) => {
                     match *fun {
                         crate::RayPipelineFunction::TraceRay {
@@ -1232,6 +1244,8 @@ impl FunctionInfo {
                             let _ = self.add_ref(hint);
                             let _ = self.add_ref(bits);
                         }
+                        crate::RayPipelineFunction::IgnoreIntersection
+                        | crate::RayPipelineFunction::AcceptHitAndEndSearch => unreachable!(),
                     }
                     FunctionUniformity::new()
                 }

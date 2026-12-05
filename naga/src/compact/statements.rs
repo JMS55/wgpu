@@ -203,6 +203,8 @@ impl FunctionTracer<'_> {
                             self.expressions_used.insert(hint);
                             self.expressions_used.insert(bits);
                         }
+                        crate::RayPipelineFunction::IgnoreIntersection
+                        | crate::RayPipelineFunction::AcceptHitAndEndSearch => {}
                     },
                     St::HitObject {
                         hit_object,
@@ -507,6 +509,8 @@ impl FunctionMap {
                             adjust(hint);
                             adjust(bits);
                         }
+                        crate::RayPipelineFunction::IgnoreIntersection
+                        | crate::RayPipelineFunction::AcceptHitAndEndSearch => {}
                     },
                     St::HitObject {
                         ref mut hit_object,
